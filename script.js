@@ -4,6 +4,7 @@ const ICONS = {
   external: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
   github: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>',
   mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+  presentation: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>',
   volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
 };
 
@@ -37,7 +38,8 @@ const projects = [
     category: 'fullstack',
     repo: 'leuterio_portfolio',
     demo: 'https://leuterio-portfolio.vercel.app',
-    image: 'assets/projects/leuterio-coaching.jpg',
+    icon: 'presentation',
+    hue: 345,
   },
   {
     title: 'Math Teaching Portfolio',
@@ -71,16 +73,18 @@ const projects = [
 const grid = document.getElementById('projectGrid');
 
 function media(p) {
+  const live = p.demo ? '<span class="badge-live">Live</span>' : '';
   if (p.image) {
     return `
       <img src="${p.image}" alt="Screenshot of ${p.title}" width="960" height="600" loading="lazy" decoding="async" />
-      ${p.demo ? '<span class="badge-live">Live</span>' : ''}`;
+      ${live}`;
   }
   return `
     <div class="cover" style="--h:${p.hue}">
       <span class="cover-icon">${ICONS[p.icon]}</span>
       <span class="cover-name">${p.repo}</span>
-    </div>`;
+    </div>
+    ${live}`;
 }
 
 function card(p) {
